@@ -2,6 +2,8 @@
 # vars file for vless-server
 vps_name: "vps-srv"
 server_ip: "0.0.0.0"
-domain_name: "cloudflare.com"
+domain_name: "speed.cloudflare.com"
 xu_pass: "G@h0kmG0kmp0d@ntkz1"
 xray_url: "https://github.com/XTLS/Xray-install/raw/main/install-release.sh"
+PrivateKey: "2G3xI5PzTciV_JkxSNUcfD3yYRoJw74KwwddNSfRsV0"
+Password: "rO_98VeSPO_a1n78M0D539SdBl_NAvLwr0NHnNDnRmA"

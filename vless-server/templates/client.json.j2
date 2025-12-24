@@ -7,8 +7,8 @@
     },
     "inbounds": [
         {
-            "listen": "127.0.0.1", 
-            "port": 10808, 
+            "listen": "{{ server_ip }}",
+            "port": 10808,
             "protocol": "socks",
             "settings": {
                 "udp": true
@@ -30,13 +30,13 @@
             "settings": {
                 "vnext": [
                     {
-                        "address": "{{ server_ip }}", 
-                        "port": 443, 
+                        "address": "{{ server_ip }}",
+                        "port": 443,
                         "users": [
                             {
                                 "id": "{{ hostvars[inventory_hostname][uuid_var] }}",
-                                "encryption": "none",
-                                "flow": "xtls-rprx-vision"
+								"email": "client{{ hostvars[inventory_hostname][num] }}@{{ domain_name }}",
+                                "encryption": "none"
                             }
                         ]
                     }
@@ -46,11 +46,12 @@
                 "network": "tcp",
                 "security": "reality",
                 "realitySettings": {
-                    "fingerprint": "chrome", 
+                    "fingerprint": "firefox",
                     "serverName": "{{ domain_name }}",
                     "publicKey": "{{ PublicKey }}",
-                    "spiderX": "/",
-                    "shortId": "{{ hostvars[inventory_hostname][suuid_var] }}"                }
+                    "spiderX": "",
+                    "shortId": "{{ hostvars[inventory_hostname][suuid_var] }}"
+                }
             },
             "tag": "proxy"
         }

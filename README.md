@@ -15,7 +15,7 @@ and variables in /vless-server/vars/main.yml: \
 For deployment server and generate clients config files run from Linux machine or Windows WSL: \
 **ansible-playbook -i inventory.ini vless.yaml --ask-become-pass** \
 Sytemd service xray.service wil not start because in file /etc/systemd/system/xray.service string \
-User=nobody must be changed to User=xuser. I will fix it later. \  
+User=nobody must be changed to User=xuser. I will fix it later.   
 
 \
 Can also be used with configuration VLESS-WSS-Nginx.\

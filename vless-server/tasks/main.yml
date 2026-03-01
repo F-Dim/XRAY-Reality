@@ -71,15 +71,18 @@
      ansible.builtin.shell:
       cmd: "xray uuid"
      register: uuid_results
-     with_sequence: count=5
+     with_sequence: count=8
      changed_when: false
    - name: register user variables
      ansible.builtin.set_fact:
-      xuuid1: "{{ uuid_results.results[0].stdout }}"
-      xuuid2: "{{ uuid_results.results[1].stdout }}"
-      xuuid3: "{{ uuid_results.results[2].stdout }}"
-      xuuid4: "{{ uuid_results.results[3].stdout }}"
-      xuuid5: "{{ uuid_results.results[4].stdout }}"
+      "xuuid{{ item }}": "{{ uuid_results.results[ item - 1 ].stdout }}"
+#      xuuid2: "{{ uuid_results.results[1].stdout }}"
+#      xuuid3: "{{ uuid_results.results[2].stdout }}"
+#      xuuid4: "{{ uuid_results.results[3].stdout }}"
+#      xuuid5: "{{ uuid_results.results[4].stdout }}"
+#      xuuid6: "{{ uuid_results.results[4].stdout }}"
+#      xuuid7: "{{ uuid_results.results[4].stdout }}"
+     loop: "{{ range(1, 9) | list }}"
    - name: generate certificate
      ansible.builtin.shell:
       cmd: xray x25519
@@ -104,12 +107,7 @@
    - name: create short id fact
      ansible.builtin.set_fact:
        "suuid_{{ item }}": "{{ lookup('pipe', 'openssl rand -hex 4') }}"
-     loop:
-      - 1
-      - 2
-      - 3
-      - 4
-      - 5
+     loop: "{{ range(1,9) | list }}"
   tags: block_gen
 - block:
    - name: create server config
@@ -123,12 +121,12 @@
      ansible.builtin.template:
       src: client.json.j2
       dest: client{{ item }}.json
-     loop: "{{ range(1, 6) | list }}"
+     loop: "{{ range(1, 9) | list }}"
      vars:
       client_n: "{{ item }}"
-     delegate_to: localhost
-     connection: local
-     become: no
+      delegate_to: localhost
+      connection: local
+      become: no
   tags: block_templ
 #- block:
 #   - name: generate cert
